@@ -32,7 +32,10 @@ for file in "$folder_path"/*.page; do
     sed -i 's/\(src="[^"]*\)\.png"/\1.webp"/g' "$file"
     
     # Replace the image src in the .page file with the base64-encoded data URI for the .webp image
-    awk -v x="$x" 'NR==FNR{base64=$0; next} {gsub(x, "data:image/webp;base64," base64)}1' /path/to/your/directory/temp_base64.txt $file > /path/to/your/directory/temp.page && mv /path/to/your/directory/temp.page $file 
+    awk -v x="$x" 'NR==FNR{base64=$0; next} {gsub(x, "data:image/webp;base64," base64)}1' \
+        /path/to/your/directory/temp_base64.txt $file \
+        > /path/to/your/directory/temp.page \
+        && mv /path/to/your/directory/temp.page $file 
   fi
 done
 ```

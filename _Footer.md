@@ -1,5 +1,6 @@
 When page images are stored as WebP in base64 format instead of PNG, the resulting PDF size is significantly reduced. If the images are called externally as WebP instead of embedding them as base64, the size is reduced by approximately 30% more. Below, I’m sharing an example BASH code block that converts PNGs to WebP and embeds the base64-encoded WebP images into all pages.
 
+```bash
 # Loop through all .png images in the specified directory (bg*.png)
 for img in /path/to/your/directory/bg*.png; do
 
@@ -9,7 +10,8 @@ for img in /path/to/your/directory/bg*.png; do
     # Convert the .png image to .webp format with quality 75 and save it in the same directory
     convert "$img" -quality 75 "/path/to/your/directory/$img_name.webp"
 done
-
+```
+```bash
 # Set the folder path variable to the directory containing the images and other files
 folder_path="/path/to/your/directory"
 
@@ -33,3 +35,4 @@ for file in "$folder_path"/*.page; do
     awk -v x="$x" 'NR==FNR{base64=$0; next} {gsub(x, "data:image/webp;base64," base64)}1' /path/to/your/directory/temp_base64.txt $file > /path/to/your/directory/temp.page && mv /path/to/your/directory/temp.page $file 
   fi
 done
+```

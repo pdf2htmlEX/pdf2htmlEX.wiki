@@ -1,0 +1,1 @@
+I use your tool to convert pdf to html very well. However, file.html is not translated into Vietnamese properly, the text is running chaotically. Do you have a solution?
